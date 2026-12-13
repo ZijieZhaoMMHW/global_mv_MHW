@@ -20,10 +20,6 @@ Here we provide the MATLAB codes used to detect, track and normalize marine heat
 - `mhwtrack.m` - Track spatially contiguous MHWs.
 - `spn.m`, `spn_center.m`, `spn_stage.m` - Normalize MHWs in space and time using daily centers and five stages.
 
-## [inputs](inputs)
-
-- `ocean_idx.mat`, `land_centres.mat`, `ice_mask.mat` - Ocean, land and sea ice masks.
-- `area_used.mat`, `paper_types.mat` - Grid cell areas and MHW types.
 
 ## [sh](sh)
 

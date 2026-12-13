@@ -1,0 +1,8 @@
+mhwtrack.m, grid_nearby_index.m and convzz.m
+https://github.com/ZijieZhaoMMHW/MHW_tracking
+1dc229cd1ad05b0082e4f5c1734e9a3c92b5e9a8
+Originally written by Sun Di; modified and rewritten by Zijie Zhao.
+GPL version 3, see LICENSE.txt.
+These three files retain the Gadi production source. detects.m is the archived
+MATLAB routine. detect_fixed.m uses the MHW branch with supplied seasonal
+fields. Batch drivers and SPN entry points were reorganised on 2026-12-12.

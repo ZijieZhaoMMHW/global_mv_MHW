@@ -32,7 +32,6 @@ if [[ -z "$dry" ]]; then
         need "$SOURCE/outputs/$sst"
     fi
     if [[ "$mode" != track ]]; then
-        need "$PYTHON"
         if [[ "$REBUILD_FIELDS" == 0 ]]; then
             for y in {1982..2023}; do
                 for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
@@ -47,7 +46,7 @@ if [[ -z "$dry" ]]; then
     cp -R code inputs sh "$RUN/"
     cd "$RUN"
     mkdir tiles annual metrics fields composites outputs logs
-    for key in OLD_SST SST_NC MHW_ARCHIVE NOAA20 NOAA23 PYTHON RECLUSTER; do
+    for key in OLD_SST SST_NC MHW_ARCHIVE NOAA20 NOAA23 RECLUSTER; do
         printf 'export %s=%q\n' "$key" "${!key}"
     done > run.conf
     if [[ "$REBUILD_SST" == 0 ]]; then ln -s "$SOURCE/outputs/$sst" outputs/; fi
@@ -108,7 +107,7 @@ if [[ "$mode" != spn ]]; then
     parent=$jid
     ids=()
     for y in {1982..2023}; do
-        submit smooth "$y" "$y" 1 4 00:30:00 "$parent" "$store+gdata/ng72"
+        submit smooth "$y" "$y" 1 4 02:00:00 "$parent" "$store+gdata/ng72"
         ids+=("$jid")
     done
     join_jobs "${ids[@]}"
@@ -120,15 +119,11 @@ fi
 if [[ "$mode" != track ]]; then
     submit pixels 0 0 4 24 01:30:00 "$parent"
     pixels=$jid
-    submit radius 0 0 1 4 01:00:00 "$pixels"
-    radius=$jid
     fields=$pixels
     if [[ "$REBUILD_FIELDS" == 1 ]]; then
-        submit build 0 0 1 2 00:15:00 "$root"
-        build=$jid
         ids=("$pixels")
         for ((i=0;i<504;i+=3)); do
-            submit era "$i" "$((i+2))" 1 4 04:00:00 "$build" "$store+gdata/rt52"
+            submit era "$i" "$((i+2))" 1 6 04:00:00 "$root" "$store+gdata/rt52"
             ids+=("$jid")
             submit mld "$i" "$((i+2))" 1 4 03:00:00 "$root" "$store+gdata/gb6+gdata/cj50"
             ids+=("$jid")
@@ -136,7 +131,7 @@ if [[ "$mode" != track ]]; then
         join_jobs "${ids[@]}"
         fields=$joined
     fi
-    ids=("$radius")
+    ids=()
     for i in {1..12}; do
         submit sample "$i" "$i" 1 5 02:00:00 "$fields"
         ids+=("$jid")

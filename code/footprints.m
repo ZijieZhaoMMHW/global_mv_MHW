@@ -1,24 +1,16 @@
 function footprints
 
-%% Daily centre
+%% Daily centers and lifetime radii
 load('outputs/tracks_oisst_1982_2023_calendar2020.mat','tracks','lon','lat','time')
-n=numel(tracks);
 dv=datevec(time);
 monthid=(dv(:,1)-1982)*12+dv(:,2);
 nd=cellfun(@numel,{tracks.day});
 starts=cellfun(@(x)x(1),{tracks.day});
 ends=cellfun(@(x)x(end),{tracks.day});
-tracks_line=cell(n,1);
-for i=1:n
-    tr=tracks(i);
-    c=zeros(nd(i),2);
-    for j=1:nd(i)
-        x=lon(tr.xloc{j});
-        x=x(1)+mod(x-x(1)+180,360)-180;
-        c(j,:)=[mod(mean(x),360) mean(lat(tr.yloc{j}))];
-    end
-    tracks_line{i}=c;
-end
+[radius,tracks_line]=spn(tracks,lon,lat);
+radius=radius(:)';
+assert(all(isfinite(radius) & radius>0))
+save('metrics/radius_projected.mat','radius','-v7');
 save('metrics/index.mat','nd','starts','ends','-v7');
 save('metrics/geometry.mat','tracks_line','-v7');
 

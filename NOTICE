@@ -1,8 +1,16 @@
-mhwtrack.m, grid_nearby_index.m and convzz.m
-https://github.com/ZijieZhaoMMHW/MHW_tracking
-1dc229cd1ad05b0082e4f5c1734e9a3c92b5e9a8
+MHW_tracking
+https://github.com/ZijieZhaoMMHW/MHW_tracking/tree/18af7b06b9aba8615167ee65be657e5537953f96
 Originally written by Sun Di; modified and rewritten by Zijie Zhao.
 GPL version 3, see LICENSE.txt.
-These three files retain the Gadi production source. detects.m is the archived
-MATLAB routine. detect_fixed.m uses the MHW branch with supplied seasonal
-fields. Batch drivers and SPN entry points were reorganised on 2026-12-12.
+
+code/MHW_tracking/convzz.m, grid_nearby_index.m and mhwtrack.m are unmodified.
+The same three files were used in the earlier paper package pinned to
+1dc229cd1ad05b0082e4f5c1734e9a3c92b5e9a8.
+
+code/MHW_tracking/spn.m is based on the above 18af7b06 version and was
+modified on 2026-12-12. The source buffer and monthly multi-field input
+support the paper analysis. The three-input form returns the maximum
+radius and daily centers for each track. The center and interpolation formulas are
+shared with the drivers through spn_center.m and spn_stage.m.
+detects.m is the separate archived routine. detect_fixed.m uses its MHW
+branch with the archived seasonal fields.

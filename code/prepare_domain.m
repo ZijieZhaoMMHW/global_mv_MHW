@@ -17,10 +17,5 @@ doy=day(datetime(v),'dayofyear');
 
 %% 5 degree smoothing
 grids=grid_nearby_index(lon,lat,2.5);
-centers=find(domain);
-neighbors=grids(centers);
-counts=cellfun(@numel,neighbors);
-n=numel(domain);
-W=sparse(repelem(centers,counts),vertcat(neighbors{:}),1,n,n);
-save('metrics/domain.mat','domain','clim_ok','doy','time','lon','lat','W','-v7.3')
+save('metrics/domain.mat','domain','clim_ok','doy','time','lon','lat','grids','-v7')
 end

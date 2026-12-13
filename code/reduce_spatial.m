@@ -4,6 +4,7 @@ function reduce_spatial(j)
 load('metrics/index.mat','nd')
 load('metrics/types.mat','k','k5','srcgroup')
 n=numel(nd);
+[lo,hi,frac]=spn_stage(nd);
 numer=zeros(50,50,5,n,'single');
 weights=zeros(size(numer),'single');
 key=sprintf('v%02d',j);
@@ -15,8 +16,8 @@ for mo=1:504
     maps=a.(key);
     for v=1:numel(a.event)
         id=a.event(v);
-        pos=1+(nd(id)-1)*(0:.25:1);
-        w=max(0,1-abs(pos-a.eventday(v)));
+        day_here=a.eventday(v);
+        w=(lo(id,:)==day_here).*(1-frac(id,:))+(hi(id,:)==day_here).*frac(id,:);
         for t=find(w>0)
             value=maps(:,:,v);
             ok=isfinite(value);

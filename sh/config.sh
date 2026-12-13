@@ -6,7 +6,6 @@ SOURCE=${SOURCE:-$BASE/mo_oisst_calendar2020}
 PAPER=${PAPER:-$BASE/mo_paper_8565}
 RUN=${RUN:-$BASE/MHW_core_runs/$(date +%Y%m%d_%H%M%S)_$$}
 PROJECT=${PROJECT:-ng72}
-PYTHON=${PYTHON:-$BASE/coraltemp_meow_work/venv/bin/python}
 
 # Data
 SST_NC=${SST_NC:-/g/data/ng72/zz6006/mhw_diversity/sst_full_single.nc}

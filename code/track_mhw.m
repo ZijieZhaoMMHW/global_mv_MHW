@@ -17,7 +17,7 @@ clear a
 
 %% Tracking
 nums=25;
-commit='1dc229cd1ad05b0082e4f5c1734e9a3c92b5e9a8';
+commit='18af7b06b9aba8615167ee65be657e5537953f96';
 [tracks,audit]=mhwtrack(mask,lon,lat,nums);
 assert(all(audit(:,1)==audit(:,2)) && ~any(audit(:,3:6),'all'))
 for i=1:numel(tracks)

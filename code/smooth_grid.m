@@ -1,9 +1,12 @@
-function [mask,valid]=smooth_grid(mhw_ts,temp,domain,clim_ok,W)
+function [mask,valid]=smooth_grid(mhw_ts,temp,domain,clim_ok,grids)
 
 valid=domain & clim_ok & isfinite(temp);
-active=isfinite(mhw_ts) & valid;
-n=numel(domain);
-voters=W*double(reshape(valid,n,[]));
-yes=W*double(reshape(active,n,[]));
-mask=valid & reshape(2*yes>=voters & voters>0,size(valid));
+mask=false(size(valid));
+for i=1:size(valid,3)
+    ocean_idx=valid(:,:,i);
+    snaps=double(isfinite(mhw_ts(:,:,i)));
+    snaps(~ocean_idx)=nan;
+    data_re=convzz(snaps,grids,ocean_idx);
+    mask(:,:,i)=data_re>=0.5;
+end
 end

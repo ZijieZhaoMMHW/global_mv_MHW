@@ -8,23 +8,7 @@ source run.conf
 export MATLAB_PREFDIR="$PBS_JOBFS/prefs"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
-case "$TASK" in
-    gate) exit 0 ;;
-    build|era|mld|sample|radius)
-        module load python3/3.11.7 netcdf
-        case "$TASK" in
-            build) g++ -O3 -std=c++11 code/monthly_mean.cpp $(nc-config --cflags --libs) -o code/monthly_mean ;;
-            era|mld) "$PYTHON" "code/$TASK.py" $(seq "$FIRST" "$LAST") ;;
-            radius) "$PYTHON" code/radius.py ;;
-            sample)
-                "$PYTHON" code/sample.py "$FIRST" era
-                "$PYTHON" code/bran_clim.py "$FIRST"
-                if [ "$RECLUSTER" = 1 ]; then
-                    "$PYTHON" code/sample.py "$FIRST" mld
-                fi ;;
-        esac
-        exit 0 ;;
-esac
+if [ "$TASK" = gate ]; then exit 0; fi
 
 module load matlab_licence/utas matlab/R2023b
 case "$TASK" in
@@ -34,6 +18,8 @@ case "$TASK" in
     smooth) expr="smooth_year($FIRST)" ;;
     track) expr="track_mhw" ;;
     pixels) expr="footprints" ;;
+    era|mld) expr="for i=$FIRST:$LAST,daily_fields(i,'$TASK');end" ;;
+    sample) expr="sample_month($FIRST,$RECLUSTER)" ;;
     labels)
         expr="paper_types"
         if [ "$RECLUSTER" = 1 ]; then expr="cluster_mhw;paper_types"; fi ;;
@@ -41,4 +27,4 @@ case "$TASK" in
     mean) expr="reduce_spatial($FIRST)" ;;
     *) exit 2 ;;
 esac
-matlab -nodisplay -singleCompThread -batch "addpath('code','-begin');$expr"
+matlab -nodisplay -singleCompThread -batch "addpath('code','code/MHW_tracking','-begin');$expr"

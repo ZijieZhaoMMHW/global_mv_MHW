@@ -1,6 +1,6 @@
 # Tracking and normalizing marine heatwaves
 
-Here we provide the codes used to detect, track and normalize marine heatwaves (MHWs) over the global ocean during 1982–2023.
+Here we provide the MATLAB codes used to detect, track and normalize marine heatwaves (MHWs) over the global ocean during 1982–2023.
 
 ## [code](code)
 
@@ -8,10 +8,10 @@ Here we provide the codes used to detect, track and normalize marine heatwaves (
 - `detects.m`, `detect_fixed.m` - Detect MHWs at individual grid cells. The latter uses the existing climatology and threshold.
 - `detect_tile.m`, `assemble.m` - Process and combine the longitude bands.
 - `prepare_domain.m`, `smooth_grid.m`, `smooth_year.m`, `track_mhw.m` - Select ocean grid cells, smooth daily MHW snapshots and track the events.
-- `monthly_mean.cpp`, `era.py` - Calculate daily means from ERA5.
-- `mld.py`, `bran_clim.py` - Extract mixed layer depth and calculate the BRAN2020 climatology.
-- `footprints.m`, `radius.py` - Calculate the daily centers and maximum radius of each track.
-- `sample.py`, `cluster_mhw.m`, `paper_types.m` - Average the fields over each MHW, cluster the tracks and match the five types in the paper.
+- `daily_fields.m` - Calculate daily means from ERA5 and interpolate mixed layer depth from ACCESS-OM2 and BRAN2020.
+- `footprints.m` - Save daily MHW footprints. Use `[radius,tracks_line]=spn(tracks,lon,lat)` for the maximum radius and daily centers of each track.
+- `sample_month.m` - Calculate daily climatologies and area averages over each MHW.
+- `cluster_mhw.m`, `paper_types.m` - Repeat the clustering or use the five MHW types in the paper (default).
 - `project_month.m`, `reduce_spatial.m`, `check_paper.m` - Normalize the fields, composite them and check the results.
 
 ## [code/MHW_tracking](code/MHW_tracking)

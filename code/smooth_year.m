@@ -1,7 +1,7 @@
 function smooth_year(y)
 
 %% Daily snapshots
-load('metrics/domain.mat','domain','clim_ok','W','doy','time')
+load('metrics/domain.mat','domain','clim_ok','grids','doy','time')
 raw=matfile('outputs/MHW_noaa_1982_2023_calendar2020.mat');
 sst=matfile('outputs/sst_1982_2023_calendar2020.mat');
 idx=find(time>=datenum(y,1,1) & time<datenum(y+1,1,1));
@@ -17,7 +17,7 @@ for i=1:16:length(idx)
     else
         temp=sst.sst_full(:,:,days);
     end
-    [mask(:,:,j),valid(:,:,j)]=smooth_grid(raw.mhw_ts(:,:,days),temp,domain,clim_ok(:,:,doy(days)),W);
+    [mask(:,:,j),valid(:,:,j)]=smooth_grid(raw.mhw_ts(:,:,days),temp,domain,clim_ok(:,:,doy(days)),grids);
 end
 assert(~any(mask(:) & ~valid(:)))
 save(sprintf('annual/smooth_%d.mat',y),'idx','y','mask','valid','-v7')

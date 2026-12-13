@@ -56,21 +56,25 @@ end
 %% Lifecycle
 load(['metrics/pixels_' stamp '.mat'],'rows')
 load('metrics/radius_projected.mat','radius')
-stage=(rows(:,7)-1).*(0:.25:1)+1;
-use=any(rows(:,2)==floor(stage) | rows(:,2)==ceil(stage),2);
+[lo,hi]=spn_stage(rows(:,7));
+use=any(rows(:,2)==lo | rows(:,2)==hi,2);
 r=rows(use,:);
 event=r(:,1);
 eventday=r(:,2);
 
 %% SPN
-[lon,lat]=ndgrid(.5:359.5,-89.5:89.5);
-[az,rad]=meshgrid(linspace(0,2*pi,50),linspace(0,1,50));
-px=rad.*sin(az);
-py=rad.*cos(az);
-maps=nan(50,50,12,size(r,1),'single');
+lon_used=.5:359.5;
+lat_used=-89.5:89.5;
+tracks=struct('day',{},'center_s',{},'radius_s',{});
 for i=1:size(r,1)
-    data=reshape(fields(:,:,r(i,3),:),64800,12);
-    maps(:,:,:,i)=spn(data,lon,lat,r(i,5:6),radius(event(i)),px,py);
+    tracks(i).day=r(i,3);
+    tracks(i).center_s=r(i,5:6);
+    tracks(i).radius_s=radius(event(i));
+end
+[~,sst_sp]=spn(tracks,lon_used,lat_used,fields,1,2,50,'none',223);
+maps=nan(50,50,12,size(r,1),'single');
+for i=1:length(sst_sp)
+    maps(:,:,:,i)=single(sst_sp{i});
 end
 parts=struct('event',event,'eventday',eventday);
 for j=1:12
